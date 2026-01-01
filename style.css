@@ -1,0 +1,166 @@
+:root {
+  --bg: linear-gradient(135deg, #667eea, #764ba2);
+  --card-bg: #ffffff;
+  --accent: #ff7a18;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 16px;
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  animation: glow 3s infinite alternate;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  justify-items: center;
+  width: 100%;
+  padding: 0 8px;
+}
+
+
+
+
+.month {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: floatIn 0.8s ease;
+}
+
+.month h2 {
+  text-align: center;
+  margin: 8px 0;
+  color: #764ba2;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day-name {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #666;
+}
+
+.day, .empty {
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  min-height: 28px;
+}
+
+.day {
+  background: #f2f2f2;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.day:hover {
+  background: var(--accent);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.weekend {
+  background: #ffe0e0;
+  font-weight: bold;
+  color: #b00020;
+}
+
+.empty {
+  background: transparent;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 20px #ffdd00; }
+}
+.designer {
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  font-weight: bold;
+  font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+  color: #f0f0f0;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+@media (max-width: 320px) {
+  .month {
+    padding: 10px;
+  }
+
+  .day, .day-name {
+    font-size: 0.7rem;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+}
+@media (min-width: 1024px) {
+  #calendar {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 320px) {
+  #calendar {
+    grid-template-columns: 1fr; /* 1 card per row */
+  }
+
+  .month {
+    max-width: 95%;
+    padding: 8px;
+  }
+
+  .day, .day-name {
+    font-size: 0.65rem;
+    padding: 4px 0;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .designer {
+    font-size: 0.65rem;
+  }
+}
